@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 출산·육아 지원금 계산기 | 쌀알이네</title>
+<meta name="description" content="2027년 아이맞이지원금, 아동기본수당, 출산휴가·육아휴직 급여까지. 직장인·자영업자·프리랜서 상황별로 받을 수 있는 지원을 한 번에 계산해보세요.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#FBF6EF;color:#3F3A36;line-height:1.55;word-break:keep-all}
+.wrap{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+header{background:#B07A5A;color:#fff;border-radius:18px;padding:22px 20px;margin-bottom:18px}
+header small{color:#F3E2D6}header h1{font-size:24px;margin:4px 0 6px}header p{font-size:14px;color:#FBEFE6}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
+h2{font-size:17px;margin-bottom:10px}h2 span{display:inline-block;width:24px;height:24px;border-radius:50%;background:#B07A5A;color:#fff;font-size:14px;text-align:center;line-height:24px;margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{flex:1 1 30%;min-width:96px;border:2px solid #E7DED2;border-radius:12px;padding:10px 6px;text-align:center;font-size:15px;cursor:pointer}
+.opts input{display:none}.opts label:has(input:checked){border-color:#B07A5A;background:#FBEFE6}
+.opts b{font-weight:600}
+.hint{font-size:13px;color:#7A7068;margin-top:8px}
+.row{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.row>label{font-size:15px;min-width:130px}
+input[type=number],select{flex:1;min-width:0;font-size:16px;padding:10px;border:2px solid #E7DED2;border-radius:10px;background:#fff}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin-top:10px}.chk input{margin-top:5px;width:18px;height:18px;flex:none}
+.sub{font-size:15px;font-weight:700;margin:14px 0 2px;color:#8A5A3E}
+.hide{display:none}
+.res h2{font-size:19px}
+.grp{font-size:16px;font-weight:700;margin:18px 0 6px;padding-bottom:6px;border-bottom:2px solid #F0E8DD}
+.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #F3ECE2}
+.item .n{font-size:15px}.item .n small{display:block;font-size:12.5px;color:#7A7068;margin-top:2px}
+.item .v{font-size:16px;font-weight:700;text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.t1{background:#E3EFE6;color:#3F6B4E}.t2{background:#FFF1D6;color:#8A5A00}.t3{background:#F6E1DD;color:#A4463B}
+.sum{background:#FBEFE6;border-radius:12px;padding:14px;margin-top:14px}
+.sum b{font-size:22px;color:#A4463B}
+.note{background:#F7F3EE;border-radius:12px;padding:12px;font-size:14px;margin-top:12px}
+.note li{margin-left:18px}
+footer{font-size:12px;color:#7A7068;margin-top:18px;line-height:1.75}
+footer a{color:#7A7068}
+.btnlink{display:inline-block;margin-top:6px;font-size:13px;color:#8A5A3E}
+@media (max-width:520px){.row>label{flex:1 1 100%;min-width:0}.opts label{min-width:0;font-size:14px}.item .v{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><small>쌀알이네</small><h1>2027 출산·육아 지원금 계산기</h1><p>아이맞이지원금, 아동기본수당, 출산휴가·육아휴직까지<br>우리 집 상황에 맞춰 한 번에 계산해요</p></header>
+
+<div class="card"><h2><span>1</span>아기가 언제 태어나나요?</h2>
+<div class="opts">
+<label><input type="radio" name="born" value="h1" checked><b>2027년 1~6월</b></label>
+<label><input type="radio" name="born" value="h2"><b>2027년 7월 이후</b></label>
+<label><input type="radio" name="born" value="old"><b>2026년 이전</b></label>
+</div>
+<p class="hint">예정일 기준으로 골라주세요. 2027년생은 모두 새 제도(아이맞이지원금·아동기본수당)를 받아요.</p>
+</div>
+
+<div class="card"><h2><span>2</span>아기와 우리 집</h2>
+<p class="sub">몇째인가요?</p>
+<div class="opts">
+<label><input type="radio" name="ord" value="1" checked><b>첫째</b></label>
+<label><input type="radio" name="ord" value="2"><b>둘째</b></label>
+<label><input type="radio" name="ord" value="3"><b>셋째 이상</b></label>
+</div>
+<p class="sub">태아 수</p>
+<div class="opts">
+<label><input type="radio" name="multi" value="0" checked><b>단태아</b></label>
+<label><input type="radio" name="multi" value="1"><b>쌍둥이 이상</b></label>
+</div>
+<p class="hint">쌍둥이는 아기마다 출생순위가 따로 정해져요. 이 계산은 아기 한 명 기준이라 결과를 아기 수만큼 더해 보세요.</p>
+<p class="sub">사는 지역</p>
+<div class="opts">
+<label><input type="radio" name="area" value="0" checked><b>기본지역</b></label>
+<label><input type="radio" name="area" value="1"><b>우대지역</b></label>
+</div>
+<p class="hint">우대지역은 행정안전부 지방우대지수 기준이고 인구감소지역 등이 들어가요. 정확한 지역 목록은 아직 조정 중이라 모르면 기본지역으로 두세요.</p>
+<p class="sub">0~1세 때 어떻게 돌볼 예정인가요?</p>
+<div class="opts">
+<label><input type="radio" name="care" value="home" checked><b>집에서 돌봄</b></label>
+<label><input type="radio" name="care" value="daycare"><b>어린이집 이용</b></label>
+</div>
+</div>
+
+<div class="card"><h2><span>3</span>엄마 상황</h2>
+<select id="mJob">
+<option value="emp">직장인 (고용보험 가입 180일 이상)</option>
+<option value="short">직장인 (고용보험 가입 180일 미만)</option>
+<option value="free">1인 자영업자 · 프리랜서 · 특고 (고용보험 없음)</option>
+<option value="art">예술인 · 노무제공자 (고용보험 가입)</option>
+<option value="none">소득활동 없음 · 전업</option>
+</select>
+<div id="mEmp">
+<div class="row"><label>월 통상임금</label><input type="number" id="mWage" placeholder="원, 세전 기본급+고정수당"></div>
+<div class="row"><label>회사 규모</label><select id="mSize"><option value="small">우선지원대상기업 (중소기업 등)</option><option value="large">대규모기업</option></select></div>
+<div class="row"><label>육아휴직 계획</label><select id="mLeave"></select></div>
+<label class="chk"><input type="checkbox" id="eitc"><span>근로장려금이나 자녀장려금을 받는 가구예요<br><small class="hint">2027년 6월부터 출산휴가 마지막 30일 급여를 상한 없이 받는 제도가 시행될 예정이에요.</small></span></label>
+</div>
+<div id="mArt" class="hide"><div class="row"><label>월평균 보수</label><input type="number" id="mPay" placeholder="원"></div></div>
+</div>
+
+<div class="card"><h2><span>4</span>아빠 상황</h2>
+<select id="dJob">
+<option value="emp">직장인 (고용보험 가입 180일 이상)</option>
+<option value="short">직장인 (고용보험 가입 180일 미만)</option>
+<option value="free">1인 자영업자 · 프리랜서 · 특고 (고용보험 없음)</option>
+<option value="art">예술인 · 노무제공자 (고용보험 가입)</option>
+<option value="none">소득활동 없음</option>
+</select>
+<div id="dEmp">
+<div class="row"><label>월 통상임금</label><input type="number" id="dWage" placeholder="원, 세전 기본급+고정수당"></div>
+<div class="row"><label>회사 규모</label><select id="dSize"><option value="small">우선지원대상기업 (중소기업 등)</option><option value="large">대규모기업</option></select></div>
+<div class="row"><label>육아휴직 계획</label><select id="dLeave"></select></div>
+</div>
+</div>
+
+<div class="card res"><h2>결과</h2>
+<div id="out"></div>
+</div>
+
+<footer>
+<b>표시 뜻</b><br>
+<span class="tag t1">확정</span> 법령·고시나 확정 예산으로 정해진 내용이에요.<br>
+<span class="tag t2">국회 마무리</span> 예산은 확정됐고 아동수당법 개정안이 법사위를 통과해 본회의만 남은 상태예요 (2026.12.23 기준).<br>
+<span class="tag t3">예정</span> 정부 계획·예산 자료에 나온 내용으로 세부 요건이 아직 발표 전이에요.<br><br>
+<b>참고한 자료 (2026년 12월 23일 확인)</b><br>
+• 보건복지부 「2027년 예산 153조 3,397억 원 확정」 보도참고자료(2026.12.3) 붙임2 양육지원급여 개편방안<br>
+• 보건복지부 「2027년 핵심 청년 예산 발표」 보도참고자료(2026.8.28) 질의응답, 현행 첫만남이용권·부모급여·아동수당 금액<br>
+• 고용노동부 「2027년도 고용노동부 예산 국회 의결」 보도참고자료(2026.12.3), 고용보험 미적용자 출산수당·육아수당<br>
+• 고용노동부 공고 제2026-491호 출산전후휴가 급여등 상한액 고시 개정안(2026.11.2), 고용노동부 1350 상담 답변(육아휴직급여, 6+6 부모함께육아휴직제)<br>
+• 2027년 최저임금 고시(시간급 10,700원), 보건복지부 임신·출산 진료비 지원<br><br>
+• 출산전후휴가 급여 상한은 2026년 고시가 30일 220만 원이에요. 2027년 상한은 예산 자료상 225만 원으로 12월 고시로 확정돼서, 이 계산은 225만 원으로 했어요.<br>
+• 통상임금, 실제 휴가 일수, 회사 지급 방식에 따라 실제 금액은 달라요. 세금·4대보험 공제 전 금액이에요.<br>
+• 지자체 출산지원금, 산후조리비, 세금 혜택은 지역·소득마다 달라서 넣지 않았어요.<br>
+• 이 계산기는 참고용이에요. 신청 전에 복지로, 고용24, 주소지 행정복지센터에서 꼭 확인해주세요.<br>
+• 입력한 정보는 저장되거나 전송되지 않아요.
+</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>(n/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})+'만 원';
+const v=name=>document.querySelector(`input[name=${name}]:checked`).value;
+const CAP30=2250000;              // 2027 출산전후휴가 급여 30일 상한(예산자료, 고시 전)
+const SPOUSE_CAP=1684210;         // 배우자 출산전후휴가 20일 상한(2026 고시)
+const CAP66=[2500000,2500000,3000000,3500000,4000000,4500000];
+function leavePay(w,months,six){let s=0;for(let i=1;i<=months;i++){if(i<=six)s+=Math.min(w,CAP66[i-1]);else if(i<=3)s+=Math.min(w,2500000);else if(i<=6)s+=Math.min(w,2000000);else s+=Math.min(w*0.8,1600000);}return s;}
+['mLeave','dLeave'].forEach(id=>{const s=$(id);for(let m=0;m<=12;m++){const o=document.createElement('option');o.value=m;o.textContent=m?m+'개월':'안 써요';s.appendChild(o);}});
+$('mLeave').value=12;$('dLeave').value=0;
+const tag=t=>t==1?'<span class="tag t1">확정</span>':t==2?'<span class="tag t2">국회 마무리</span>':'<span class="tag t3">예정</span>';
+const item=(name,sub,val,t)=>`<div class="item"><div class="n">${name}${tag(t)}${sub?`<small>${sub}</small>`:''}</div><div class="v">${val}</div></div>`;
+
+function calc(){
+ const born=v('born'),ord=+v('ord'),multi=+v('multi'),area=+v('area'),care=v('care');
+ const mJob=$('mJob').value,dJob=$('dJob').value;
+ $('mEmp').classList.toggle('hide',mJob!=='emp');$('mArt').classList.toggle('hide',mJob!=='art');
+ $('dEmp').classList.toggle('hide',dJob!=='emp');
+ let h='',sum2=0,notes=[];
+ // 아이 앞으로
+ h+='<div class="grp">👶 아기 앞으로 나오는 돈</div>';
+ if(born!=='old'){
+  const aim=([0,1000,1200,1500][ord]+(area?500:0))*10000;
+  h+=item('아이맞이지원금',`출생 후 1년 동안 분기마다 ${man(aim/4)}씩 4번, 현금`,man(aim),2);
+  const mon=(area?30:20)*10000;
+  h+=item('아동기본수당',`매월 ${man(mon)} (현금 절반 + 지역사랑상품권 절반) · 13세 전까지 총 ${man(mon*156)}`,'월 '+man(mon),2);
+  sum2+=aim+mon*24;
+  if(care==='home'){h+=item('가정보육 가산금','0~1세 어린이집을 안 다니면 매월 현금 추가 · 24개월 기준','월 30만 원',2);sum2+=300000*24;}
+  else h+=item('가정보육 가산금','어린이집을 다니면 해당 없어요 (보육료는 별도 지원)','-',2);
+  if(born==='h1'){notes.push('1~6월생은 태어난 달부터 <b>첫만남이용권('+(ord==1?'200':'300')+'만 원)·부모급여(월 100만 원)·아동수당(월 10만 원)</b>을 먼저 받아요. 2027년 7월에 새 제도가 시작되면 이미 받은 돈을 빼고 차액을 한꺼번에 정산해 줘요. 결국 받는 총액은 새 제도 기준이에요.');}
+ }else{
+  const fm=(ord==1?200:300)*10000;
+  h+=item('첫만남이용권','국민행복카드 바우처, 출생 후 2년 안에 사용',man(fm),1);
+  h+=item('부모급여','0세 월 100만 원 · 1세 월 50만 원 (어린이집 이용 시 보육료 차감)',man(1800*10000),1);
+  h+=item('아동수당','매월 10만 원','월 10만 원',1);
+  sum2+=fm+18000000+100000*24;
+ }
+ const med=multi?1400000:1000000;
+ h+=item('임신·출산 진료비',multi?'다태아 기준, 국민행복카드':'국민행복카드, 분만예정일·출산일부터 2년까지 사용',man(med),1);
+ sum2+=med;
+ h+=`<div class="item"><div class="n">산후도우미 (산모·신생아 건강관리)${tag(1)}<small>소득·태아 수에 따라 정부지원금이 달라요</small></div><div class="v"><a class="btnlink" href="https://ssalali-blog.github.io/postpartum-care-calculator/" target="_blank" rel="noopener">따로 계산하기 →</a></div></div>`;
+
+ // 엄마
+ h+='<div class="grp">🤰 엄마가 받는 돈</div>';
+ const mW=+$('mWage').value||0,dW=+$('dWage').value||0;
+ const mL=mJob==='emp'?+$('mLeave').value:0,dL=dJob==='emp'?+$('dLeave').value:0;
+ const six=(mL>0&&dL>0)?Math.min(6,mL,dL):0;
+ if(mJob==='emp'){
+  if(!mW)h+='<p class="hint">월 통상임금을 넣으면 출산휴가·육아휴직 급여가 계산돼요.</p>';
+  else{
+   const last30=$('eitc').checked?mW:Math.min(mW,CAP30);
+   const mat=mW*2+last30;
+   const ins=$('mSize').value==='small'?Math.min(mW,CAP30)*3:Math.min(mW,CAP30);
+   h+=item('출산전후휴가 90일',`첫 60일은 회사가 통상임금 100%, 마지막 30일은 고용보험(상한 225만 원)${$('mSize').value==='small'?' · 우선지원대상기업은 90일 모두 고용보험이 상한까지 지원하고 차액은 회사가 내요':''}${multi?' · 다태아는 120일':''}`,man(mat),1);
+   if($('eitc').checked)notes.push('근로·자녀장려금 가구의 출산휴가 마지막 30일 <b>상한 폐지</b>는 2027년 6월 시행 예정이에요. 대상 연도 기준, 신청 방법, 소급 여부는 아직 발표 전이에요.');
+   sum2+=mat;
+   if(mL){const lp=leavePay(mW,mL,six);h+=item(`육아휴직 급여 ${mL}개월`,six?`부모 모두 육아휴직이라 첫 ${six}개월은 6+6 부모함께육아휴직제 적용 (통상임금 100%, 월 상한 250~450만 원)`:'1~3개월 100%(상한 250만) · 4~6개월 100%(상한 200만) · 7개월~ 80%(상한 160만)',man(lp),1);sum2+=lp;}
+  }
+ }else if(mJob==='short'){
+  h+=item('출산급여','고용보험 가입 180일 미만 근로자 (출산일 전까지 30일 이상 가입 등 요건)','150만 원',1);sum2+=1500000;
+  notes.push('고용보험 가입 기간이 180일을 넘기면 출산전후휴가 급여와 육아휴직 급여 대상이 될 수 있어요. 휴가 끝나는 날 기준이라 고용24에서 꼭 확인하세요.');
+ }else if(mJob==='free'){
+  h+=item('출산급여 (고용보험 미적용자)','1인 자영업자·프리랜서·특고 등 출산 전 소득활동 요건을 채우면 · 고용24에서 신청','150만 원',1);
+  h+=item('육아수당 (신설)','고용보험 육아휴직급여를 못 받는 1인 자영업자·특고·프리랜서 · 2027년 6월 시행 예정','150만 원',3);
+  sum2+=3000000;
+  notes.push('육아수당은 2027년 예산에 93억 원(총 150만 원, 약 6,100명)이 확정됐어요. 대상 요건과 출산급여와 함께 받을 수 있는지는 아직 발표 전이에요.');
+ }else if(mJob==='art'){
+  const p=+$('mPay').value||0;
+  if(p){const a=Math.min(p,CAP30)*3;h+=item('출산전후급여 90일','월평균 보수 100%, 30일 상한 225만 원 (2027.1.1 시행 행정예고)',man(a),3);sum2+=a;}
+  else h+='<p class="hint">월평균 보수를 넣으면 출산전후급여가 계산돼요.</p>';
+ }else h+='<p class="hint">소득활동이 없으면 엄마 몫의 휴가 급여는 없지만, 위의 아기 앞으로 나오는 돈은 똑같이 받아요.</p>';
+
+ // 아빠
+ h+='<div class="grp">👨 아빠가 받는 돈</div>';
+ if(dJob==='emp'){
+  h+=item('배우자 출산전후휴가 20일','회사에서 유급으로 20일 · 우선지원대상기업은 고용보험이 최대 1,684,210원 지원 (2026 고시)','20일 유급',1);
+  if(dW&&dL){const lp=leavePay(dW,dL,six);h+=item(`육아휴직 급여 ${dL}개월`,six?`첫 ${six}개월 6+6 부모함께육아휴직제 적용`:'일반 육아휴직 급여 기준',man(lp),1);sum2+=lp;}
+  else if(!dW)h+='<p class="hint">월 통상임금을 넣으면 육아휴직 급여가 계산돼요.</p>';
+  if(six)notes.push('6+6 부모함께육아휴직제는 아기가 생후 18개월 안에 부모가 모두 육아휴직을 시작해야 해요. 두 사람이 겹치지 않게 써도 적용돼요.');
+ }else if(dJob==='short'){
+  h+='<p class="hint">고용보험 가입 180일이 지나면 배우자 출산휴가 급여와 육아휴직 급여 대상이 될 수 있어요.</p>';
+ }else if(dJob==='free'){
+  h+=item('육아수당 (신설)','1인 자영업자·특고·프리랜서 부모 · 2027년 6월 시행 예정, 아빠 대상 포함 여부 등 세부 요건 발표 전','150만 원?',3);
+ }else if(dJob==='art'){
+  h+='<p class="hint">예술인·노무제공자 아빠의 출산 관련 급여는 고용24에서 확인해주세요.</p>';
+ }else h+='<p class="hint">해당하는 급여가 없어요.</p>';
+
+ h+=`<div class="sum">위 금액을 더하면 출생 전후 2년 동안 약<br><b>${man(sum2)}</b><br><small class="hint">아기 몫은 2년(24개월) 기준, 휴가 급여는 입력한 개월 수 기준이에요. 산후도우미·지자체 지원은 빠져 있어요.</small></div>`;
+ if(notes.length)h+='<div class="note"><b>꼭 알아두세요</b><ul>'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul></div>';
+ $('out').innerHTML=h;
+}
+document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc);});
+calc();
+</script>
+</body>
+</html>
