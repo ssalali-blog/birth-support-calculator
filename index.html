@@ -38,6 +38,12 @@ input[type=number],select{flex:1;min-width:0;font-size:16px;padding:10px;border:
 footer{font-size:12px;color:#7A7068;margin-top:18px;line-height:1.75}
 footer a{color:#7A7068}
 .btnlink{display:inline-block;margin-top:6px;font-size:13px;color:#8A5A3E}
+.apply{margin-top:14px;border:2px solid #E7DED2;border-radius:14px;padding:14px}
+.apply h3{font-size:16px;margin-bottom:4px}
+.ap{padding:10px 0;border-bottom:1px solid #F3ECE2}.ap:last-child{border-bottom:0}
+.ap b{font-size:15px}.ap p{font-size:13px;color:#5E5650;margin-top:2px}
+.ap a{display:inline-block;margin:6px 6px 0 0;font-size:13px;font-weight:700;color:#fff;background:#B07A5A;border-radius:8px;padding:5px 10px;text-decoration:none}
+.ap .wait{display:inline-block;margin-top:6px;font-size:12.5px;color:#8A5A00;background:#FFF1D6;border-radius:8px;padding:4px 8px}
 @media (max-width:520px){.row>label{flex:1 1 100%;min-width:0}.opts label{min-width:0;font-size:14px}.item .v{font-size:15px}}
 </style>
 </head>
@@ -129,7 +135,8 @@ footer a{color:#7A7068}
 • 아동수당법 일부개정 법률 제22101호(2026.10.20 공포, 2027.1.21 시행) 신청 없이 지급<br>
 • 고용노동부 배우자 출산전후휴가 안내(2026.9.18 시행), 근로·자녀장려금 가구 출산휴가 30일 상한 폐지는 고용노동부 공식 SNS·국민예산 안내 기준<br>
 • 고용노동부 공고 제2026-491호 출산전후휴가 급여등 상한액 고시 개정안(2026.11.2), 고용노동부 1350 상담 답변(육아휴직급여, 6+6 부모함께육아휴직제)<br>
-• 2027년 최저임금 고시(시간급 10,700원), 보건복지부 임신·출산 진료비 지원<br><br>
+• 2027년 최저임금 고시(시간급 10,700원), 보건복지부 임신·출산 진료비 지원<br>
+• 신청처: 정부24 행복출산 안내, 복지로 국민행복카드 안내, 찾기쉬운 생활법령정보(임신·출산 진료비, 산모·신생아 건강관리), 고용24 (2026.12.23 확인)<br><br>
 • 출산전후휴가 급여 상한은 2026년 고시가 30일 220만 원이에요. 2027년 상한은 예산 자료상 225만 원이고 최종 고시는 아직 확인 전이라, 이 계산은 225만 원으로 했어요.<br>
 • 통상임금, 실제 휴가 일수, 회사 지급 방식에 따라 실제 금액은 달라요. 세금·4대보험 공제 전 금액이에요.<br>
 • 지자체 출산지원금, 산후조리비, 세금 혜택은 지역·소득마다 달라서 넣지 않았어요.<br>
@@ -232,7 +239,35 @@ function calc(){
 
  h+=`<div class="sum">위 금액을 더하면 출생 전후 2년 동안 약<br><b>${man(sum2)}</b><br><small class="hint">아기 몫은 2년(24개월) 기준, 휴가 급여는 입력한 개월 수 기준이에요. 산후도우미·지자체 지원은 빠져 있어요.</small></div>`;
  if(notes.length)h+='<div class="note"><b>꼭 알아두세요</b><ul>'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul></div>';
+ h+=applyList(born,mJob,dJob);
  $('out').innerHTML=h;
+}
+const L={
+ gov:['정부24 행복출산','https://www.gov.kr/portal/onestopSvc/happyBirth'],
+ bok:['복지로','https://www.bokjiro.go.kr'],
+ card:['국민행복카드 안내','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/wlsr/bizGdnc/eleVouGdnc/nhpcrd/index.html'],
+ nhis:['국민건강보험공단','https://www.nhis.or.kr'],
+ w24:['고용24','https://www.work24.go.kr'],
+ tax:['홈택스','https://www.hometax.go.kr'],
+ dol:['아이돌봄서비스','https://www.idolbom.go.kr']
+};
+const lk=k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${L[k][0]} →</a>`;
+const ap=(t,d,links,wait)=>`<div class="ap"><b>${t}</b><p>${d}</p>${links.map(lk).join('')}${wait?`<span class="wait">${wait}</span>`:''}</div>`;
+function applyList(born,mJob,dJob){
+ let a='<div class="apply"><h3>📝 어디서 신청하나요?</h3><p class="hint" style="margin-top:0">고른 상황에 맞는 신청처만 모았어요. 버튼을 누르면 공식 사이트로 가요.</p>';
+ a+=ap('① 임신 확인되면: 임신·출산 진료비','병원에서 임신확인서를 받은 뒤 국민건강보험공단 홈페이지(온라인) 또는 국민행복카드 카드사·은행에서 신청하고, 카드를 발급받아요.',['nhis','card']);
+ a+=ap('② 출산 전후: 산후도우미 (산모·신생아 건강관리)','출산예정일 40일 전부터 출산 후 60일까지 복지로·정부24에서 온라인으로, 또는 주소지 보건소에 방문해서 신청해요.',['bok']);
+ a+=ap('③ 출생신고 하면서: 행복출산 원스톱',
+  (born==='old'?'첫만남이용권·부모급여·아동수당, ':born==='h1'?'1월 1~20일생은 첫만남이용권·부모급여·아동수당도 여기서 신청하고, 그 외에도 ':'')+'출산가구 전기료 경감, 시·군·구 출산지원금, 저소득층 기저귀·조제분유 등을 한 번에 신청해요. 정부24 온라인 또는 주민센터 방문.',['gov','bok']);
+ if(born!=='old')a+=ap('④ 아이맞이지원금·아동기본수당','2027년 7월 새 제도 시행 때 지급돼요. 1월 21일 이후 출생아는 출생신고만으로 아동수당이 나가도록 법이 바뀌었어요.',[],'신청 방법 공고 전 (2026.12.23 기준)');
+ if(mJob==='emp')a+=ap('엄마: 출산전후휴가 급여 · 육아휴직 급여','회사가 휴가(휴직) 확인서를 고용센터에 내면, 본인이 고용24에서 신청해요. 휴가·휴직이 끝난 날 이후 12개월 안에 신청해야 받아요.',['w24']);
+ if(mJob==='short'||mJob==='free')a+=ap('엄마: 출산급여 150만 원','고용24 또는 가까운 고용센터에서 신청해요.',['w24']);
+ if(mJob==='art')a+=ap('엄마: 예술인 출산전후급여','예술인 고용보험 가입자는 고용24에서 신청해요.',['w24']);
+ if(mJob==='emp'&&$('eitc').checked)a+=ap('근로·자녀장려금 가구 확인','장려금 수급 여부는 홈택스에서 확인할 수 있어요. 출산휴가 상한 폐지의 신청 방법은 아직 발표 전이에요.',['tax']);
+ if(dJob==='emp')a+=ap('아빠: 배우자 출산휴가 급여 · 육아휴직 급여','배우자 출산휴가 급여(우선지원대상기업)와 육아휴직 급여 모두 고용24에서 신청해요.',['w24']);
+ if(['short','free','art'].includes(mJob)||dJob==='art')a+=ap('육아수당 150만 원 (신설)','2027년 6월 시행 예정이에요.',[],'신청처·서류 공고 전 (2026.12.23 기준)');
+ a+=ap('복직·맞벌이 준비: 아이돌봄서비스','아이돌보미 연계는 아이돌봄서비스 홈페이지, 정부지원(소득별 할인) 신청은 복지로·주민센터에서 해요.',['dol','bok']);
+ return a+'</div>';
 }
 document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc);});
 calc();
