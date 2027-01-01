@@ -70,16 +70,25 @@ select{width:100%;max-width:100%;min-width:0}
 </div>
 <p class="sub">태아 수</p>
 <div class="opts">
-<label><input type="radio" name="multi" value="0" checked><b>단태아</b></label>
-<label><input type="radio" name="multi" value="1"><b>쌍둥이 이상</b></label>
+<label><input type="radio" name="multi" value="1" checked><b>단태아</b></label>
+<label><input type="radio" name="multi" value="2"><b>쌍둥이</b></label>
+<label><input type="radio" name="multi" value="3"><b>세쌍둥이</b></label>
 </div>
-<p class="hint">이 계산은 아기 한 명 기준이에요. 쌍둥이는 아기마다 따로 계산해 더해요. 정부 책자 예시에서는 첫째가 있는 집에 쌍둥이가 태어나면 둘째·셋째 금액을 각각 받아요.</p>
+<p class="hint">쌍둥이는 아기마다 순서대로 계산해서 더해요. 위의 '몇째'는 먼저 태어날 아기 기준으로 골라주세요.</p>
+<label class="chk"><input type="checkbox" id="pre"><span>미숙아로 태어났어요<br><small class="hint">임신 37주 미만이거나 2.5kg 미만이고, 출생 후 24시간 안에 신생아중환자실에 입원한 경우예요. 출산휴가가 100일로 늘어요.</small></span></label>
 <p class="sub">사는 지역</p>
-<div class="opts">
+<div id="areaOld" class="hide"><div class="opts">
+<label><input type="radio" name="reg" value="0" checked><b>수도권</b></label>
+<label><input type="radio" name="reg" value="5000"><b>비수도권</b></label>
+<label><input type="radio" name="reg" value="10000"><b>인구감소지역</b></label>
+<label><input type="radio" name="reg" value="20000"><b>인구감소지역 중 추가 고시 지역</b></label>
+</div>
+<p class="hint">아동수당에 매월 더해지는 금액이 지역마다 달라요 (비수도권 5천 원, 인구감소지역 1만 원, 그중 보건복지부가 따로 정한 지역 2만 원). 우리 동네가 어디에 해당하는지는 행정복지센터에서 확인할 수 있어요.</p></div>
+<div id="areaNew"><div class="opts">
 <label><input type="radio" name="area" value="0" checked><b>기본지역</b></label>
 <label><input type="radio" name="area" value="1"><b>우대지역</b></label>
 </div>
-<p class="hint">우대지역은 행정안전부 지방우대지수 기준이고 인구감소지역 등이 들어가요. 정확한 지역 목록은 아직 조정 중이라 모르면 기본지역으로 두세요.</p>
+<p class="hint">우대지역은 행정안전부 지방우대지수 기준이고 인구감소지역 등이 들어가요. 정확한 지역 목록은 아직 조정 중이라 모르면 기본지역으로 두세요.</p></div>
 <p class="sub">0~1세 때 어떻게 돌볼 예정인가요?</p>
 <div class="opts">
 <label><input type="radio" name="care" value="home" checked><b>집에서 돌봄</b></label>
@@ -143,6 +152,7 @@ select{width:100%;max-width:100%;min-width:0}
 • 2027년 최저임금 고시(시간급 10,700원), 보건복지부 임신·출산 진료비 지원<br>
 • 신청처: 정부24 행복출산 안내, 복지로 국민행복카드 안내, 찾기쉬운 생활법령정보(임신·출산 진료비, 산모·신생아 건강관리), 고용24 (2026.12.23 확인)<br><br>
 • 출산전후휴가 급여 상한은 2027년 고시 기준 90일 675만 원(30일 225만 원)이에요. 2026년에 시작한 휴가도 2027년 1월 1일 이후 기간은 새 상한으로 일할 계산해요.<br>
+• 출산휴가 일수와 급여 기간(쌍둥이 120일, 미숙아 100일)은 근로기준법 제74조·시행규칙 제12조의2, 고용보험법 제76조·시행령 제104조의9 기준이에요. 쌍둥이 출생순위 적용은 정부 책자 115쪽 예시와 복지로 안내를 따랐어요.<br>
 • 통상임금, 실제 휴가 일수, 회사 지급 방식에 따라 실제 금액은 달라요. 세금·4대보험 공제 전 금액이에요.<br>
 • 지자체 출산지원금, 산후조리비, 세금 혜택은 지역·소득마다 달라서 넣지 않았어요.<br>
 • 이 계산기는 참고용이에요. 신청 전에 복지로, 고용24, 주소지 행정복지센터에서 꼭 확인해주세요.<br>
@@ -165,31 +175,37 @@ const tag=t=>t==1?'<span class="tag t1">확정</span>':t==2?'<span class="tag t2
 const item=(name,sub,val,t)=>`<div class="item"><div class="n">${name}${tag(t)}${sub?`<small>${sub}</small>`:''}</div><div class="v">${val}</div></div>`;
 
 function calc(){
- const born=v('born'),ord=+v('ord'),multi=+v('multi'),area=+v('area'),care=v('care');
+ const born=v('born'),ord=+v('ord'),n=+v('multi'),multi=n>1,pre=$('pre').checked,reg=+v('reg'),area=+v('area'),care=v('care');
  const mJob=$('mJob').value,dJob=$('dJob').value;
  $('mEmp').classList.toggle('hide',mJob!=='emp');$('mArt').classList.toggle('hide',mJob!=='art');
  $('dEmp').classList.toggle('hide',dJob!=='emp');
+ $('areaOld').classList.toggle('hide',born!=='old');$('areaNew').classList.toggle('hide',born==='old');
  let h='',sum2=0,notes=[];
+ const ords=Array.from({length:n},(_,i)=>Math.min(3,ord+i));   // 아기별 출생순위
+ const nm=o=>['첫째','둘째','셋째 이상'][o-1];
+ const who=multi?`아기 ${n}명 합계 · `:'';
+ const restDays=multi?120:pre?100:90,payDays=multi?75:60,insDays=restDays-payDays; // 근로기준법 제74조, 고용보험법 제76조
  // 아이 앞으로
  h+='<div class="grp">👶 아기 앞으로 나오는 돈</div>';
  if(born!=='old'){
-  const aim=([0,1000,1200,1500][ord]+(area?500:0))*10000;
-  h+=item('아이맞이지원금',`출생 후 1년 동안 분기마다 ${man(aim/4)}씩 4번, 현금`,man(aim),2);
-  const mon=(area?30:20)*10000;
-  h+=item('아동기본수당',`매월 ${man(mon)} (현금 절반 + 지역사랑상품권 절반) · 13세 전까지 총 ${man(mon*156)}`,'월 '+man(mon),2);
+  const aims=ords.map(o=>([0,1000,1200,1500][o]+(area?500:0))*10000),aim=aims.reduce((a,b)=>a+b,0);
+  h+=item('아이맞이지원금',`${multi?ords.map((o,i)=>nm(o)+' '+man(aims[i])).join(' + ')+' · ':''}출생 후 1년 동안 분기마다 ${man(aim/4)}씩 4번, 현금`,man(aim),2);
+  const mon=(area?30:20)*10000*n;
+  h+=item('아동기본수당',`${who}매월 ${man(mon)} (현금 절반 + 지역사랑상품권 절반) · 13세 전까지 총 ${man(mon*156)}`,'월 '+man(mon),2);
   sum2+=aim+mon*24;
-  if(care==='home'){h+=item('가정보육 가산금','0~1세 어린이집을 안 다니면 매월 현금 추가 · 24개월 기준','월 30만 원',2);sum2+=300000*24;}
+  if(care==='home'){h+=item('가정보육 가산금',who+'0~1세 어린이집을 안 다니면 매월 현금 추가 · 24개월 기준','월 '+man(300000*n),2);sum2+=300000*24*n;}
   else h+=item('가정보육 가산금','어린이집을 다니면 해당 없어요 (보육료는 별도 지원)','-',2);
-  if(born==='h1'){notes.push('1~6월생은 태어난 달부터 <b>첫만남이용권('+(ord==1?'200':'300')+'만 원)·부모급여(월 100만 원)·아동수당(월 10만 원)</b>을 먼저 받아요. 2027년 7월 새 제도가 시작되면 1~6월에 받았어야 할 아동기본수당에서 아동수당을, 아이맞이지원금에서 부모급여·첫만남이용권을 빼고 차액을 한꺼번에 줘요. 정확한 정산 금액은 7월 시행 때 안내될 예정이에요.');}
+  if(born==='h1'){notes.push('1~6월생은 태어난 달부터 <b>첫만남이용권('+man(ords.reduce((a,o)=>a+(o==1?200:300),0)*10000)+')·부모급여(월 '+man(1000000*n)+')·아동수당(월 '+man(100000*n)+')</b>을 먼저 받아요. 2027년 7월 새 제도가 시작되면 1~6월에 받았어야 할 아동기본수당에서 아동수당을, 아이맞이지원금에서 부모급여·첫만남이용권을 빼고 차액을 한꺼번에 줘요. 정확한 정산 금액은 7월 시행 때 안내될 예정이에요.');}
  }else{
-  const fm=(ord==1?200:300)*10000;
-  h+=item('첫만남이용권','국민행복카드 바우처, 출생 후 2년 안에 사용',man(fm),1);
-  h+=item('부모급여','0세 월 100만 원 · 1세 월 50만 원 (어린이집 이용 시 보육료 차감)',man(1800*10000),1);
-  h+=item('아동수당','2027년 10세 미만까지, 해마다 한 살씩 늘어 2030년 13세 미만 · 비수도권 월 5천 원, 인구감소지역 월 1만~2만 원 추가 (합계에는 기본 10만 원만 넣었어요)','월 10만 원',1);
-  sum2+=fm+18000000+100000*24;
+  const fms=ords.map(o=>(o==1?200:300)*10000),fm=fms.reduce((a,b)=>a+b,0),ca=(100000+reg)*n;
+  h+=item('첫만남이용권',(multi?ords.map((o,i)=>nm(o)+' '+man(fms[i])).join(' + ')+' · ':'')+'국민행복카드 바우처, 출생 후 2년 안에 사용',man(fm),1);
+  h+=item('부모급여',(multi?`아기 ${n}명 합계 · 한 명당 `:'')+'0세 월 100만 원 · 1세 월 50만 원 (어린이집 이용 시 보육료 차감)',man(18000000*n),1);
+  h+=item('아동수당',who+(reg?`한 명당 기본 10만 원 + 지역 추가 ${won(reg)} · `:'')+'2027년 10세 미만까지, 해마다 한 살씩 늘어 2030년 13세 미만','월 '+man(ca),1);
+  if(reg>=10000)notes.push('인구감소지역에서 아동수당을 <b>지역사랑상품권</b>으로 주는 곳은 월 1만 원을 더 받아요. 지자체마다 달라서 합계에는 넣지 않았어요.');
+  sum2+=fm+18000000*n+ca*24;
  }
- const med=multi?2000000:1000000;
- h+=item('임신·출산 진료비',multi?'쌍둥이 기준 · 140만 원 기본 지급 후 태아 1명당 100만 원이 되도록 추가 지급 (세쌍둥이 300만 원) · 국민행복카드':'국민행복카드, 분만예정일·출산일부터 2년까지 사용',man(med),1);
+ const med=1000000*n;
+ h+=item('임신·출산 진료비',multi?'140만 원 기본 지급 후 태아 1명당 100만 원이 되도록 추가 지급 · 국민행복카드':'국민행복카드, 분만예정일·출산일부터 2년까지 사용',man(med),1);
  if(born==='h1'||born==='h2')notes.push('2027년 1월 21일 이후 태어난 아기는 아동수당·첫만남이용권을 <b>따로 신청하지 않아도</b> 받게 돼요 (아동수당법 개정, 2027.1.21 시행). 대신 돈 받을 계좌를 확인하는 동의서는 내야 하니, 출생신고할 때 통합처리 신청서를 같이 내면 편해요. 1월 1일~20일생은 기존처럼 신청이 필요해요.');
  if(born!=='old')notes.push('돈으로 바로 받는 건 아니지만 국민연금 <b>출산크레딧</b>도 있어요. 2027년 1월 1일부터 첫째 12개월, 둘째 15개월, 셋째부터 18개월씩 가입기간을 더 인정해줘요.');
  sum2+=med;
@@ -205,11 +221,11 @@ function calc(){
   notes.push('임신 중 <b>시차출퇴근</b>을 쓰면 중소·중견기업 사업주가 월 20만 원 장려금을 받을 수 있어요 (2027년 1월 1일 시행). 회사가 받는 돈이라 합계에는 넣지 않았어요.');
   if(!mW)h+='<p class="hint">월 통상임금을 넣으면 출산휴가·육아휴직 급여가 계산돼요.</p>';
   else{
-   const last30=$('eitc').checked?mW:Math.min(mW,CAP30);
-   const mat=mW*2+last30;
-   const ins=$('mSize').value==='small'?Math.min(mW,CAP30)*3:Math.min(mW,CAP30);
-   h+=item('출산전후휴가 90일',`첫 60일은 회사가 통상임금 100%, 마지막 30일은 고용보험(상한 225만 원)${$('mSize').value==='small'?' · 우선지원대상기업은 90일 모두 고용보험이 상한까지 지원하고 차액은 회사가 내요':''}${multi?' · 다태아는 120일':''}`,man(mat),1);
+   const capW=Math.min(mW,CAP30);
+   const mat=mW*payDays/30+($('eitc').checked?capW*(insDays-30)/30+mW:capW*insDays/30);
+   h+=item(`출산전후휴가 ${restDays}일`,`첫 ${payDays}일은 회사가 통상임금 100%, 나머지 ${insDays}일은 고용보험(30일 상한 225만 원)${$('mSize').value==='small'?' · 우선지원대상기업은 '+restDays+'일 모두 고용보험이 상한까지 지원하고 차액은 회사가 내요':''}`,man(mat),1);
    if($('eitc').checked)notes.push('근로·자녀장려금 가구의 출산휴가 마지막 30일 <b>상한 폐지</b>는 2027년 6월 시행 예정이에요. 관련 법이 국회를 통과해야 확정된다는 보도가 있었고, 대상 연도 기준, 신청 방법, 소급 여부는 아직 발표 전이에요.');
+   if(multi&&$('eitc').checked)notes.push('쌍둥이는 고용보험이 45일을 주는데, 상한 폐지가 45일 모두에 적용되는지는 아직 발표 전이에요. 여기서는 마지막 30일만 상한 없이 계산했어요.');
    sum2+=mat;
    if(mL){const lp=leavePay(mW,mL,six);h+=item(`육아휴직 급여 ${mL}개월`,six?`부모 모두 육아휴직이라 첫 ${six}개월은 6+6 부모함께육아휴직제 적용 (통상임금 100%, 월 상한 250~450만 원)`:'1~3개월 100%(상한 250만) · 4~6개월 100%(상한 200만) · 7개월~ 80%(상한 160만)',man(lp),1);sum2+=lp;}
   }
@@ -225,7 +241,7 @@ function calc(){
   notes.push('육아수당 150만 원은 2027년 경제정책방향(2026.12.22)에 6월 지급으로 발표됐고 예산도 확정됐어요. 소득 240만 원·여성 요건은 언론 보도 기준이고, 신청은 고용24나 고용센터에서 받을 예정이고, 직원 있는 자영업자 포함 여부는 시행 공고를 기다려야 해요.');
  }else if(mJob==='art'){
   const p=+$('mPay').value||0;
-  if(p){const a=Math.min(p,CAP30)*3;h+=item('출산전후급여 90일','월평균 보수 100%, 30일 상한 225만 원 (2027년 1월 1일 시행)',man(a),1);sum2+=a;}
+  if(p){const a=Math.min(p,CAP30)*restDays/30;h+=item(`출산전후급여 ${restDays}일`,'월평균 보수 100%, 30일 상한 225만 원 (2027년 1월 1일 시행)',man(a),1);sum2+=a;}
   else h+='<p class="hint">월평균 보수를 넣으면 출산전후급여가 계산돼요.</p>';
   h+=item('육아수당 (신설)','고용보험 가입 예술인·노무제공자는 남녀 모두 대상 · 2027년 6월 시행 예정','150만 원',3);sum2+=1500000;
  }else h+='<p class="hint">소득활동이 없으면 엄마 몫의 휴가 급여는 없지만, 위의 아기 앞으로 나오는 돈은 똑같이 받아요.</p>';
@@ -233,7 +249,7 @@ function calc(){
  // 아빠
  h+='<div class="grp">👨 아빠가 받는 돈</div>';
  if(dJob==='emp'){
-  h+=item('배우자 출산전후휴가 20일','출산예정일 50일 전부터 출산 후 120일까지, 3번까지 나눠 사용 · 우선지원대상기업은 고용보험이 최대 1,722,400원 지원 (2027 고시)','20일 유급',1);
+  h+=item('배우자 출산전후휴가 20일',(multi?'쌍둥이도 20일로 같아요 · ':'')+'출산예정일 50일 전부터 출산 후 120일까지, 3번까지 나눠 사용 · 우선지원대상기업은 고용보험이 최대 1,722,400원 지원 (2027 고시)','20일 유급',1);
   if(dW&&dL){const lp=leavePay(dW,dL,six);h+=item(`육아휴직 급여 ${dL}개월`,six?`첫 ${six}개월 6+6 부모함께육아휴직제 적용`:'일반 육아휴직 급여 기준',man(lp),1);sum2+=lp;}
   else if(!dW)h+='<p class="hint">월 통상임금을 넣으면 육아휴직 급여가 계산돼요.</p>';
   if(six)notes.push('6+6 부모함께육아휴직제는 아기가 생후 18개월 안에 부모가 모두 육아휴직을 시작해야 해요. 두 사람이 겹치지 않게 써도 적용돼요.');
@@ -245,7 +261,9 @@ function calc(){
   h+=item('육아수당 (신설)','고용보험 가입 예술인·노무제공자는 남녀 모두 대상 · 생후 12개월 미만 자녀 · 2027년 6월 시행 예정','150만 원',3);sum2+=1500000;
  }else h+='<p class="hint">해당하는 급여가 없어요.</p>';
 
- h+=`<div class="sum">위 금액을 더하면 출생 전후 2년 동안 약<br><b>${man(sum2)}</b><br><small class="hint">아기 몫은 2년(24개월) 기준, 휴가 급여는 입력한 개월 수 기준이에요. 산후도우미·지자체 지원은 빠져 있어요.</small></div>`;
+ if(multi&&pre)notes.push('쌍둥이 출산휴가는 <b>120일</b>이라 미숙아여도 120일로 계산했어요.');
+ if(multi&&[mJob,dJob].some(j=>['short','free','art'].includes(j)))notes.push('출산급여·육아수당 150만 원은 쌍둥이라고 더 준다는 안내를 찾지 못해 한 번만 넣었어요. 고용24나 1350에서 확인해주세요.');
+ h+=`<div class="sum">위 금액을 더하면 출생 전후 2년 동안 약<br><b>${man(sum2)}</b><br><small class="hint">아기 ${multi?n+'명 ':''}몫은 2년(24개월) 기준, 휴가 급여는 입력한 개월 수 기준이에요. 산후도우미·지자체 지원은 빠져 있어요.</small></div>`;
  if(notes.length)h+='<div class="note"><b>꼭 알아두세요</b><ul>'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul></div>';
  h+=applyList(born,mJob,dJob);
  $('out').innerHTML=h;
